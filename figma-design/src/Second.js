@@ -21,8 +21,8 @@ const Second = () => {
         <div className="sigunup-div">
           <span class="solar--user-linear"></span>
           <span className="signup">
-            <a href="">signin/</a>
-            <a href="">signup</a>
+            <a href="https//www.bbc.com">signin/</a>
+            <a href="https//www.bbc.com">signup</a>
           </span>
         </div>
         <div className="cart-div">
