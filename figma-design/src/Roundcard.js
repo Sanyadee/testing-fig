@@ -5,7 +5,7 @@ const Roundcard = ({ image, text }) => {
         <div className="roundcard">
           <img className="round-image" src={image} alt="" />
         </div>
-        <p>{text}</p>
+        <p className="round-text">{text}</p>
       </div>
     </div>
   );

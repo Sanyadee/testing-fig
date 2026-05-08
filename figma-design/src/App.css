@@ -134,15 +134,17 @@ body {
   background-color: #008ecc;
 }
 .blue-container {
-  width: 1201px;
-  height: 316px;
+  width: 100%; /* take full screen width */
+  max-width: 1200px; /* match other sections */
+  margin: 20px auto; /* center it */
+  padding: 30px; /* give inner spacing */
+
   background-color: #212844;
   border-radius: 16px;
-  margin-left: 60px;
-  margin-top: 20px;
   color: white;
-  position: relative;
+
   display: flex;
+  position: relative;
 }
 hr {
   border: none;
@@ -150,35 +152,44 @@ hr {
   opacity: 0.2;
   height: 1px;
 }
-.left-arrow {
-  height: 90px;
-  position: absolute;
-  top: 90px;
-  left: -40px;
+.blue-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap; /* allows stacking on smaller screens */
 }
 .wordings {
-  position: absolute;
-  left: 80px;
-  top: 45px;
+  position: static; /* remove absolute */
+  flex: 1;
+  min-width: 300px;
+  max-width: 500px;
+}
+.wordings h1,
+.wordings h2,
+.wordings p {
+  margin: 0;
 }
 .watch {
-  position: absolute;
-  height: 250px;
-  right: 100px;
-  top: 20px;
+  position: static; /* remove absolute */
+  flex-shrink: 0;
+
+  width: 100%;
+  max-width: 220px; /* controls size nicely */
+  height: auto;
+
+  object-fit: contain;
 }
+.left-arrow,
 .right-arrow {
-  height: 90px;
-  position: absolute;
-  top: 90px;
-  right: -40px;
+  display: none;
 }
 .slider {
-  height: 6px;
   position: absolute;
-  bottom: 30px;
-  left: 80px;
+  bottom: 20px;
+  left: 40px;
 }
+
 .fifth-container {
   margin-top: 50px;
 }
@@ -420,4 +431,233 @@ hr {
 }
 .kpata {
   margin-top: 100px;
+}
+@media (max-width: 768px) {
+  .container {
+    flex-direction: row; /* keep it in a line */
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 15px;
+  }
+
+  .left-side {
+    margin-left: 0;
+  }
+
+  .right-side {
+    flex-direction: row; /* keep inline */
+    gap: 10px;
+    align-items: center;
+  }
+
+  .right-side > p {
+    border-right: none; /* remove divider (too tight on mobile) */
+    margin-right: 0;
+    padding-right: 0;
+    font-size: 12px; /* shrink text */
+  }
+
+  .flowbite--bars-from-left-outline,
+  .solar--user-linear,
+  .mdi-light--cart {
+    width: 28px;
+    height: 28px;
+  }
+
+  .side-bar {
+    width: 36px;
+    height: 36px;
+    padding: 4px;
+  }
+
+  /* SECOND CONTAINER */
+  .second-container {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 10px;
+    gap: 10px;
+  }
+
+  .mega-mart-div {
+    flex-shrink: 0;
+  }
+
+  .search-div {
+    flex: 1;
+    max-width: 60%;
+  }
+
+  #search {
+    width: 100%;
+    height: 36px;
+    padding-left: 35px;
+    font-size: 12px;
+  }
+
+  .material-symbols--search {
+    width: 20px;
+    height: 20px;
+    left: 8px;
+  }
+
+  .signup-div,
+  .cart-div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .solar--user-linear,
+  .mdi-light--cart {
+    width: 28px;
+    height: 28px;
+  }
+
+  .signup {
+    display: none;
+  }
+
+  .uiw--menu {
+    position: static;
+    width: 28px;
+    height: 28px;
+  }
+
+  /* DROPDOWN */
+  .dropdown-div {
+    width: 100%;
+    margin: 0;
+    padding: 10px;
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 10px;
+    justify-content: flex-start;
+  }
+
+  .dropdown-div::-webkit-scrollbar {
+    display: none;
+  }
+
+  .select {
+    flex: 0 0 auto;
+    padding: 8px 12px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  /* BLUE SECTION MOBILE */
+  .card-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    width: 100%;
+  }
+
+  .pictures {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    width: 100%;
+  }
+
+  .round-text {
+    text-align: center;
+    margin-right: 130px;
+  }
+
+  .seventh-container {
+    width: 100%;
+  }
+
+  .sevent-picture {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+  }
+
+  .bigimages {
+    width: 80%;
+    height: auto;
+  }
+
+  .little-scroll {
+    display: none;
+  }
+
+  /* EIGHTH */
+  .eight-container {
+    width: 100%;
+  }
+
+  .eigth {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    width: 80%;
+  }
+
+  .pic-bg {
+    width: 90%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+
+  .eight-move {
+    max-width: 70%;
+    max-height: 70%;
+  }
+
+  .little {
+    margin-left: 80px;
+  }
+
+  /* FOOTER */
+  .last-div1 {
+    width: 100%;
+    height: auto;
+    padding: 20px;
+  }
+
+  .last-div {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .first,
+  .middle,
+  .last {
+    height: auto;
+    width: 100%;
+  }
+
+  .middle > ul,
+  .last > ul {
+    margin-top: 15px;
+  }
+
+  .middle > ul > li,
+  .last > ul > li {
+    margin-top: 10px;
+  }
+
+  .contact {
+    margin-top: 20px;
+  }
+
+  .socials {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .copyright {
+    font-size: 12px;
+    padding: 10px;
+  }
+
+  .kpata {
+    margin-top: 40px;
+  }
 }
